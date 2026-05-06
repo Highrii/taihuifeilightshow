@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>山东泰慧飞智能科技有限公司 - 无人机灯光秀</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Microsoft YaHei', Arial, sans-serif;
+            line-height: 1.6;
+            color: #eef2f7;
+            background: radial-gradient(circle at top right, rgba(88, 206, 255, 0.22), transparent 30%),
+                        radial-gradient(circle at bottom left, rgba(255, 193, 7, 0.16), transparent 25%),
+                        linear-gradient(135deg, #071426 0%, #10294b 45%, #0f1b37 100%);
+            background-attachment: fixed;
+        }
+        
+        .hero {
+            position: relative;
+            width: 100vw;
+            left: 50%;
+            right: 50%;
+            margin-left: -50vw;
+            margin-right: -50vw;
+            overflow: hidden;
+            background: linear-gradient(180deg, rgba(7, 20, 38, 0.92) 0%, rgba(7, 20, 38, 0.18) 45%, rgba(7, 20, 38, 0.0) 100%),
+                        url('主图.jpg') center 35% / cover no-repeat;
+            min-height: 420px;
+            display: flex;
+            align-items: flex-start;
+            justify-content: center;
+            padding: 80px 0 28px;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, rgba(7, 20, 38, 0.6) 0%, rgba(7, 20, 38, 0.0) 55%);
+            pointer-events: none;
+            backdrop-filter: blur(7px);
+            -webkit-backdrop-filter: blur(7px);
+        }
+        
+        .hero-inner {
+            position: relative;
+            width: min(1200px, 100%);
+            padding: 0 24px;
+        }
+        
+        .back-button {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            z-index: 10;
+            background: rgba(7, 20, 38, 0.8);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #c8e4ff;
+            padding: 8px 16px;
+            border-radius: 20px;
+            text-decoration: none;
+            font-size: 0.9em;
+            font-weight: 500;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+        
+        .back-button:hover {
+            background: rgba(7, 20, 38, 0.9);
+            border-color: rgba(255, 255, 255, 0.3);
+            color: #fff;
+            transform: translateY(-2px);
+        }
+        
+        .back-button i {
+            margin-right: 6px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 24px;
+        }
+        
+        /* 头部区域 */
+        .header {
+            position: relative;
+            text-align: center;
+            padding: 56px 24px 60px;
+            min-height: 360px;
+            background: transparent;
+            border: none;
+            border-radius: 0;
+            margin-bottom: 36px;
+            backdrop-filter: none;
+            box-shadow: none;
+            overflow: visible;
+        }
+        
+        .logo {
+            font-size: 3.2em;
+            font-weight: 900;
+            background: linear-gradient(120deg, #ffcf3c, #6ae5ff, #b67bff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+            text-shadow: 0 0 24px rgba(255, 207, 60, 0.45);
+        }
+        
+        .logo-en {
+            font-size: 1.15em;
+            color: #c8e4ff;
+            margin-bottom: 18px;
+            text-shadow: 0 0 10px rgba(120, 195, 255, 0.3);
+        }
+        
+        .slogan {
+            font-size: 2.2em;
+            font-weight: 700;
+            background: linear-gradient(90deg, #ffe066, #51d8ff, #a87eff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 16px;
+        }
+        
+        .tagline {
+            font-size: 1.25em;
+            color: #f0f7ff;
+            font-weight: 600;
+            letter-spacing: 0.02em;
+        }
+
+        .content-section {
+            background: linear-gradient(180deg, rgba(14, 34, 70, 0.94), rgba(10, 22, 42, 0.90));
+            border: 1px solid rgba(120, 190, 255, 0.16);
+            border-radius: 24px;
+            padding: 28px 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 24px 70px rgba(0, 0, 0, 0.22);
+            backdrop-filter: blur(12px);
+        }
+
+        .content-section h2 {
+            font-size: 1.75em;
+            margin-bottom: 18px;
+            color: #eef9ff;
+            text-shadow: 0 0 16px rgba(84, 187, 255, 0.25);
+            letter-spacing: 0.04em;
+            background: linear-gradient(90deg, #8fe0ff, #ffdd7f);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .content-section p {
+            font-size: 1.05em;
+            color: #d8e9ff;
+            line-height: 1.85;
+            max-width: 980px;
+            margin: 0 auto;
+            text-align: justify;
+        }
+
+        .content-section p::first-letter {
+            font-size: 2.1em;
+            font-weight: 700;
+            color: #fff;
+            float: left;
+            line-height: 1;
+            margin-right: 10px;
+            margin-top: 4px;
+        }
+        
+        /* 主要服务区域 */
+        .services {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 30px;
+        }
+        
+        .service-card {
+            width: min(100%, 1100px);
+            background: rgba(13, 32, 62, 0.95);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            padding: 32px;
+            border-radius: 22px;
+            box-shadow: 0 24px 70px rgba(0,0,0,0.24);
+        }
+        
+        .service-card:hover {
+            transform: none;
+        }
+        
+        .service-section-title {
+            font-size: 1.85em;
+            margin-bottom: 18px;
+            text-align: center;
+            letter-spacing: 0.04em;
+            background: linear-gradient(90deg, #ffd966, #5cd6ff, #bf83ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .service-section-title::after {
+            content: '';
+            display: block;
+            width: 90px;
+            height: 4px;
+            margin: 16px auto 0;
+            border-radius: 999px;
+            background: linear-gradient(90deg, #ffe066, #5bd9ff, #b17aff);
+        }
+        
+        .service-groups {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 24px;
+            width: 100%;
+            margin-top: 24px;
+        }
+        
+        .service-group {
+            flex: 1 1 0;
+            min-width: 220px;
+            padding: 18px 20px;
+            background: rgba(22, 49, 84, 0.82);
+            border-radius: 18px;
+            border: 1px solid rgba(255,255,255,0.08);
+        }
+        
+        .service-group + .service-group {
+            border-top: none;
+            margin-top: 0;
+            padding-top: 18px;
+        }
+        
+        .group-title {
+            font-size: 1.28em;
+            color: #f5f7ff;
+            margin-bottom: 10px;
+            text-align: left;
+            text-shadow: 0 0 10px rgba(96, 183, 255, 0.15);
+        }
+        
+        .group-text {
+            color: #d4e5ff;
+            line-height: 2.0;
+            text-align: left;
+        }
+        
+        .service-title {
+            font-size: 1.4em;
+            color: #2a5298;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+        
+        .service-list {
+            list-style: none;
+        }
+        
+        .service-item {
+            padding: 8px 0;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .service-item:last-child {
+            border-bottom: none;
+        }
+        
+        /* 图片展示区域 */
+        .image-section {
+            background: rgba(13, 32, 62, 0.88);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            padding: 30px;
+            border-radius: 20px;
+            margin-bottom: 30px;
+            text-align: center;
+            box-shadow: 0 22px 60px rgba(0,0,0,0.18);
+        }
+        
+        .section-title {
+            font-size: 1.8em;
+            color: #f5eeff;
+            margin-bottom: 20px;
+            text-shadow: 0 0 18px rgba(120, 199, 255, 0.3);
+        }
+        
+        .image-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .image-item {
+            height: 200px;
+            border: 1px solid rgba(120, 190, 255, 0.14);
+            border-radius: 16px;
+            overflow: hidden;
+            background: rgba(10, 22, 46, 0.6);
+            box-shadow: inset 0 0 16px rgba(0, 0, 0, 0.15);
+        }
+        
+        .image-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        
+        /* 优势特色 */
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .feature {
+            background: rgba(13, 32, 62, 0.9);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            padding: 24px;
+            border-radius: 18px;
+            text-align: center;
+            box-shadow: 0 18px 44px rgba(0,0,0,0.18);
+        }
+        
+        .feature-icon {
+            font-size: 2em;
+            color: #6ee1ff;
+            margin-bottom: 12px;
+            text-shadow: 0 0 12px rgba(110, 225, 255, 0.35);
+        }
+        
+        .feature-title {
+            font-size: 1.2em;
+            color: #f7f5ff;
+            margin-bottom: 10px;
+            background: linear-gradient(90deg, #ffe07b, #7bd6ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        /* 联系信息 */
+        .contact {
+            background: rgba(13, 32, 62, 0.9);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            padding: 30px;
+            border-radius: 18px;
+            text-align: center;
+            box-shadow: 0 18px 44px rgba(0,0,0,0.18);
+        }
+        
+        .contact-title {
+            font-size: 1.8em;
+            margin-bottom: 20px;
+            background: linear-gradient(90deg, #fbe585, #8cd7ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .contact-info {
+            font-size: 1.2em;
+            margin-bottom: 15px;
+            line-height: 1.8;
+            color: #e7f0ff;
+        }
+        
+        .phone {
+            color: #ffd966;
+            font-weight: bold;
+            font-size: 1.4em;
+            text-shadow: 0 0 10px rgba(255, 217, 102, 0.45);
+        }
+
+        .footer {
+            max-width: 1200px;
+            margin: 0 auto 24px;
+            padding: 18px 24px;
+            text-align: center;
+            color: rgba(235, 242, 255, 0.75);
+        }
+
+        .footer p {
+            margin: 0;
+            font-size: 0.95em;
+            line-height: 1.6;
+        }
+        
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .container {
+                padding: 10px;
+            }
+            
+            .logo {
+                font-size: 2.6em;
+            }
+            
+            .slogan {
+                font-size: 1.8em;
+            }
+            
+            .tagline {
+                font-size: 1.2em;
+            }
+            
+            .services,
+            .features {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <section class="hero">
+        <a href="https://www.taihuifei.cn" class="back-button">
+            <i class="fas fa-arrow-left"></i>返回官网
+        </a>
+        <div class="hero-inner">
+            <header class="header">
+                <div class="logo">山东泰慧飞智能科技有限公司</div>
+                <div class="logo-en">Shandong Tailuifci Intelligent Technology Co, Ltd</div>
+                <div class="slogan">泰慧飞无人机灯光秀</div>
+                <div class="tagline">打造山东·全国无人机灯光秀标杆</div>
+            </header>
+        </div>
+    </section>
+    <div class="container">
+
+        <!-- 文案介绍区域 -->
+        <section class="content-section">
+            <h2>泰山为根·科技为翼</h2>
+            <p>泰慧飞扎根泰安、依托泰山文化底蕴，以无人机灯光秀为核心入口，深耕低空夜经济。专业承接政府文旅盛典、企业品牌造势、私人浪漫定制，集创意策划、空域报批、编队表演、全程航拍短视频宣发一站式落地。立足泰安样板，引领山东低空，辐射全国演艺市场，用光影点亮夜空，用低空创造经济价值。</p>
+        </section>
+
+        <!-- 图片展示区域 -->
+        <section class="image-section">
+            <!-- <h2 class="section-title">作品展示</h2> -->
+            <!-- <p style="color: #666; margin-bottom: 20px;">以下为泰慧飞无人机灯光秀精彩瞬间（预留图片展示位置）</p> -->
+            <div class="image-grid">
+                <div class="image-item"><img src="1.jpg" alt="作品1"></div>
+                <div class="image-item"><img src="2.jpg" alt="作品2"></div>
+                <div class="image-item"><img src="3.jpg" alt="作品3"></div>
+                <div class="image-item"><img src="4.jpg" alt="作品4"></div>
+                <div class="image-item"><img src="5.jpg" alt="作品5"></div>
+                <div class="image-item"><img src="6.jpg" alt="作品6"></div>
+                <!-- <div class="image-item"><img src="7.jpg" alt="作品7"></div>
+                <div class="image-item"><img src="8.jpg" alt="作品8"></div>
+                <div class="image-item"><img src="9.jpg" alt="作品9"></div>
+                <div class="image-item"><img src="10.jpg" alt="作品10"></div> -->
+            </div>
+        </section>
+        
+
+        <!-- 主要服务 -->
+        <section class="services">
+            <div class="service-card">
+                <h2 class="service-section-title">主要服务</h2>
+                <div class="service-groups">
+                    <div class="service-group">
+                        <h3 class="group-title">政企合作</h3>
+                        <p class="group-text">政府文旅盛典 · 企业品牌造势 · 城市形象宣发 · 公益主题展演 · 项目共建空中广告 · 全网刷屏传播</p>
+                    </div>
+                    <div class="service-group">
+                        <h3 class="group-title">品牌品宣</h3>
+                        <p class="group-text">品牌新品发布 · 企业周年庆典 · 商场开业引流 · 地产开盘盛典 · 节庆演出活动 · 文旅夜经济打造</p>
+                    </div>
+                    <div class="service-group">
+                        <h3 class="group-title">私人浪漫仪式</h3>
+                        <p class="group-text">泰山星空求婚 · 夜空深情告白 · 婚礼盛典助阵 · 生日寿宴惊喜 · 专属定制生难忘 · 私人浪漫定制</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 优势特色 -->
+        <section class="features">
+            <div class="feature">
+                <div class="feature-icon">🎯</div>
+                <h3 class="feature-title">专业定制</h3>
+                <p>全场景定制服务，满足不同客户需求</p>
+            </div>
+            
+            <div class="feature">
+                <div class="feature-icon">🚀</div>
+                <h3 class="feature-title">科技领先</h3>
+                <p>先进无人机技术，精准编队表演</p>
+            </div>
+            
+            <div class="feature">
+                <div class="feature-icon">🎬</div>
+                <h3 class="feature-title">全程服务</h3>
+                <p>创意策划-空域报批-编队表演-航拍宣发</p>
+            </div>
+            
+            <div class="feature">
+                <div class="feature-icon">🌟</div>
+                <h3 class="feature-title">品质保障</h3>
+                <p>深耕低空夜经济，树立行业标杆</p>
+            </div>
+        </section>
+
+        <!-- 联系信息 -->
+        <section class="contact">
+            <h2 class="contact-title">联系我们</h2>
+            <div class="contact-info">
+                <p><strong>山东泰慧飞低空经济综合人才孵化基地</strong></p>
+                <p>地址：泰安市星憩天露营基地</p>
+                <p class="phone">合作热线：15153895888</p>
+                <p style="margin-top: 15px; font-size: 1.1em; color: #2a5298;">
+                    <strong>光影绘夜空 · 低空兴经济 · 夜空有风景 · 流量有价值</strong>
+                </p>
+            </div>
+        </section>
+    </div>
+    <footer class="footer">
+        <p>© 2025-2026 山东泰慧飞智能科技有限公司 版权所有</p>
+    </footer>
+</body>
+</html>
