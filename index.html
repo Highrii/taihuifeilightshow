@@ -348,6 +348,67 @@
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
         }
+
+        .qualification {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 30px;
+            align-items: center;
+            background: rgba(13, 32, 62, 0.92);
+            border: 1px solid rgba(120, 190, 255, 0.16);
+            border-radius: 24px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 24px 70px rgba(0,0,0,0.24);
+            backdrop-filter: blur(12px);
+        }
+
+        .qualification-text {
+            color: #dbe9ff;
+            line-height: 1.9;
+        }
+
+        .qualification-text h2 {
+            font-size: 1.9em;
+            margin-bottom: 18px;
+            color: #eef9ff;
+            text-shadow: 0 0 16px rgba(84, 187, 255, 0.25);
+            letter-spacing: 0.04em;
+            background: linear-gradient(90deg, #8fe0ff, #ffdd7f);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .qualification-text p {
+            font-size: 1.05em;
+            color: #cfdffc;
+            margin-bottom: 16px;
+            text-align: justify;
+        }
+
+        .qualification-card {
+            background: rgba(10, 20, 42, 0.95);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 22px;
+            overflow: hidden;
+            box-shadow: 0 18px 36px rgba(0, 0, 0, 0.2);
+        }
+
+        .qualification-card img {
+            width: 100%;
+            height: auto;
+            display: block;
+            object-fit: cover;
+        }
+
+        .qualification-card .caption {
+            padding: 18px 20px;
+            color: #d8e9ff;
+            font-size: 0.95em;
+            background: rgba(7, 16, 30, 0.85);
+            border-top: 1px solid rgba(255, 255, 255, 0.06);
+            text-align: center;
+        }
         
         /* 联系信息 */
         .contact {
@@ -417,6 +478,11 @@
             .features {
                 grid-template-columns: 1fr;
             }
+
+            .qualification {
+                grid-template-columns: 1fr;
+                padding: 24px;
+            }
         }
     </style>
 </head>
@@ -452,11 +518,11 @@
                 <div class="image-item"><img src="3.jpg" alt="作品3"></div>
                 <div class="image-item"><img src="4.jpg" alt="作品4"></div>
                 <div class="image-item"><img src="5.jpg" alt="作品5"></div>
-                <div class="image-item"><img src="6.jpg" alt="作品6"></div>
-                <!-- <div class="image-item"><img src="7.jpg" alt="作品7"></div>
-                <div class="image-item"><img src="8.jpg" alt="作品8"></div>
-                <div class="image-item"><img src="9.jpg" alt="作品9"></div>
-                <div class="image-item"><img src="10.jpg" alt="作品10"></div> -->
+                <div class="image-item"><img src="13.jpg" alt="作品6"></div>
+                <div class="image-item"><img src="主图.jpg" alt="主题"></div>
+                <div class="image-item"><img src="12.jpg" alt="作品8"></div>
+                <!-- <div class="image-item"><img src="9.jpg" alt="作品9"></div> -->
+                <div class="image-item"><img src="11.jpg" alt="作品11"></div>
             </div>
         </section>
         
@@ -506,6 +572,20 @@
                 <div class="feature-icon">🌟</div>
                 <h3 class="feature-title">品质保障</h3>
                 <p>深耕低空夜经济，树立行业标杆</p>
+            </div>
+        </section>
+
+        <!-- 资质解说 -->
+        <section class="qualification">
+            <div class="qualification-text">
+                <h2>我们的资质</h2>
+                <!-- <p>我们拥有专业的无人机灯光秀演出资质，能够承接各类政府活动、文旅演出、企业发布、节庆亮化及私人定制项目。</p> -->
+                <p>我们拥有专业的无人机灯光秀演出团队，严格遵循低空空域管理规范，配备专业机组和安全保障设备，全程保障表演流程，注重现场效果和品牌传播力，打造安全、稳定、亮眼的光影盛宴。</p>
+                <!-- <p>右侧为我们的表演资质证书展示，彰显专业实力与可信赖的行业资质认证。</p> -->
+            </div>
+            <div class="qualification-card">
+                <img src="表演资质.jpg" alt="表演资质证书">
+                <div class="caption">甲级表演资质证书</div>
             </div>
         </section>
 
